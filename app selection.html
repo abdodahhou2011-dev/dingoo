@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Selection Portal By dahhou V2'</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a6bff;
+            --secondary-color: #f8f9fa;
+            --dark-color: #343a40;
+            --light-color: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        :root {
+    /* Light mode (default) */
+    --primary-color: #4a6bff;
+    --secondary-color: #f8f9fa;
+    --dark-color: #343a40;
+    --light-color: #ffffff;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    
+    /* Dark mode variables */
+    --dark-primary: #6b8cff;
+    --dark-secondary: #1a1a2e;
+    --dark-text: #f0f0f0;
+    --dark-card: #16213e;
+}
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        /* Dark mode styles */
+body.dark-mode {
+    background-color: var(--dark-secondary);
+    color: var(--dark-text);
+
+}
+body.dark-mode .contact-bar a,
+body.dark-mode .contact-card {
+    color: var(--dark-primary) !important;
+}
+
+body.dark-mode .app-card {
+    background-color: var(--dark-card);
+    color: var(--dark-text);
+}
+
+body.dark-mode .search-container input {
+    background-color: var(--dark-card);
+    color: var(--dark-text);
+}
+
+body.dark-mode .category {
+    color: var(--dark-primary);
+    border-bottom-color: var(--dark-primary);
+}
+
+body.dark-mode footer {
+    background: var(--dark-card);
+}
+        
+        body {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+        }
+        
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        #search {
+            width: 100%;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            box-shadow: var(--shadow);
+            padding-left: 45px;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 12px;
+            color: #aaa;
+        }
+        
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .app-card {
+            background-color: var(--light-color);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+        
+        .app-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .app-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .app-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .category {
+            margin: 40px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        .side-ad {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 120px; /* Adjust width as needed */
+    z-index: 100;
+}
+
+.left-ad {
+    left: 10px;
+}
+
+.right-ad {
+    right: 10px;
+}
+
+.side-ad img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Hide on mobile */
+@media (max-width: 768px) {
+    .side-ad {
+        display: none;
+    }
+}
+.dark-ad { display: none; }
+
+body.dark-mode .light-ad { display: none; }
+body.dark-mode .dark-ad { display: block; }
+.donation-container {
+    background: var(--light-color);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 30px auto;
+    max-width: 500px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+        @media (max-width: 768px) {
+            .apps-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>App Selection Portal By dahhou V2'</h1>
+            <button id="darkModeToggle" style="
+    background: #4a6bff;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+">
+<div class="side-ad left-ad">
+    <a href="https://accounts.binance.com/ru/register?ref=58041813" target="_blank">
+        <img src="https://public.bnbstatic.com/image/cms/blog/20240207/37b2b01f-6115-41fa-9166-c987b0cc8bd3.jpg" alt="Advertisement">
+    </a>
+</div>
+
+<!-- Right Side Ad -->
+<div class="side-ad right-ad">
+    <a href="https://1xlite-36309407.top/en" target="_blank">
+        <img src="https://sportpari.cm/upload/iblock/39e/1xbet.jpg" alt="Advertisement">
+    </a>
+</div>
+    <i class="fas fa-moon"></i> Dark Mode
+</button>
+            <p>Access your favorite apps with one click</p>
+        </header>
+        
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="search" placeholder="Search for apps...">
+        </div>
+        
+        <h2 class="category">Social Media</h2>
+        <div class="apps-grid" id="apps-grid">
+            <!-- Social Media Apps -->
+            <div class="app-card" data-name="facebook" onclick="window.open('https://facebook.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-facebook"></i></div>
+                <div class="app-name">Facebook</div>
+            </div>
+            
+            <div class="app-card" data-name="instagram" onclick="window.open('https://instagram.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-instagram"></i></div>
+                <div class="app-name">Instagram</div>
+            </div>
+            
+            <div class="app-card" data-name="twitter" onclick="window.open('https://twitter.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-twitter"></i></div>
+                <div class="app-name">Twitter</div>
+            </div>
+            
+            <div class="app-card" data-name="linkedin" onclick="window.open('https://linkedin.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-linkedin"></i></div>
+                <div class="app-name">LinkedIn</div>
+            </div>
+            
+            <div class="app-card" data-name="tiktok" onclick="window.open('https://tiktok.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-tiktok"></i></div>
+                <div class="app-name">TikTok</div>
+            </div>
+            
+            <div class="app-card" data-name="reddit" onclick="window.open('https://reddit.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-reddit"></i></div>
+                <div class="app-name">Reddit</div>
+            </div>
+            
+            <div class="app-card" data-name="pinterest" onclick="window.open('https://pinterest.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-pinterest"></i></div>
+                <div class="app-name">Pinterest</div>
+            </div>
+            
+            <div class="app-card" data-name="snapchat" onclick="window.open('https://snapchat.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-snapchat"></i></div>
+                <div class="app-name">Snapchat</div>
+            </div>
+            
+            <div class="app-card" data-name="discord" onclick="window.open('https://discord.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-discord"></i></div>
+                <div class="app-name">Discord</div>
+            </div>
+            
+            <div class="app-card" data-name="whatsapp" onclick="window.open('https://web.whatsapp.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-whatsapp"></i></div>
+                <div class="app-name">WhatsApp</div>
+            </div>
+            
+            <div class="app-card" data-name="telegram" onclick="window.open('https://web.telegram.org', '_blank')">
+                <div class="app-icon"><i class="fab fa-telegram"></i></div>
+                <div class="app-name">Telegram</div>
+            </div>
+            
+            <div class="app-card" data-name="signal" onclick="window.open('https://signal.org', '_blank')">
+                <div class="app-icon"><i class="fas fa-comment-alt"></i></div>
+                <div class="app-name">Signal</div>
+            </div>
+            <div class="app-card" data-name="clubhouse" onclick="window.open('https://clubhouse.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-users"></i></div>
+    <div class="app-name">Clubhouse</div>
+</div>
+<div class="app-card" data-name="viber" onclick="window.open('https://viber.com', '_blank')">
+    <div class="app-icon"><i class="fab fa-viber"></i></div>
+    <div class="app-name">Viber</div>
+</div>
+<div class="app-card" data-name="line" onclick="window.open('https://line.me', '_blank')">
+    <div class="app-icon"><i class="fab fa-line"></i></div>
+    <div class="app-name">Line</div>
+</div>
+<div class="app-card" data-name="wechat" onclick="window.open('https://web.wechat.com', '_blank')">
+    <div class="app-icon"><i class="fab fa-weixin"></i></div>
+    <div class="app-name">WeChat</div>
+</div>
+<div class="app-card" data-name="quora" onclick="window.open('https://quora.com', '_blank')">
+    <div class="app-icon"><i class="fab fa-quora"></i></div>
+    <div class="app-name">Quora</div>
+</div>
+<div class="app-card" data-name="medium" onclick="window.open('https://medium.com', '_blank')">
+    <div class="app-icon"><i class="fab fa-medium"></i></div>
+    <div class="app-name">Medium</div>
+</div>
+<div class="app-card" data-name="tumblr" onclick="window.open('https://tumblr.com', '_blank')">
+    <div class="app-icon"><i class="fab fa-tumblr"></i></div>
+    <div class="app-name">Tumblr</div>
+</div>
+<div class="app-card" data-name="nextdoor" onclick="window.open('https://nextdoor.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-home"></i></div>
+    <div class="app-name">Nextdoor</div>
+</div>
+<div class="app-card" data-name="meetup" onclick="window.open('https://meetup.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-handshake"></i></div>
+    <div class="app-name">Meetup</div>
+</div>
+            
+            <!-- Video Streaming -->
+            <h2 class="category" style="grid-column: 1 / -1;">Video Streaming</h2>
+            
+            <div class="app-card" data-name="youtube" onclick="window.open('https://youtube.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-youtube"></i></div>
+                <div class="app-name">YouTube</div>
+            </div>
+            
+            <div class="app-card" data-name="netflix" onclick="window.open('https://netflix.com', '_blank')">
+                <div class="app-icon"><i class="fas fa-film"></i></div>
+                <div class="app-name">Netflix</div>
+            </div>
+            
+            <div class="app-card" data-name="disney plus" onclick="window.open('https://disneyplus.com', '_blank')">
+                <div class="app-icon"><i class="fas fa-tv"></i></div>
+                <div class="app-name">Disney+</div>
+            </div>
+            
+            <div class="app-card" data-name="amazon prime" onclick="window.open('https://primevideo.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-amazon"></i></div>
+                <div class="app-name">Prime Video</div>
+            </div>
+            
+            <div class="app-card" data-name="hulu" onclick="window.open('https://hulu.com', '_blank')">
+                <div class="app-icon"><i class="fas fa-play-circle"></i></div>
+                <div class="app-name">Hulu</div>
+            </div>
+            
+            <div class="app-card" data-name="twitch" onclick="window.open('https://twitch.tv', '_blank')">
+                <div class="app-icon"><i class="fab fa-twitch"></i></div>
+                <div class="app-name">Twitch</div>
+            </div>
+            
+            <div class="app-card" data-name="vimeo" onclick="window.open('https://vimeo.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-vimeo"></i></div>
+                <div class="app-name">Vimeo</div>
+            </div>
+            <div class="app-card" data-name="hbo max" onclick="window.open('https://hbomax.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-tv"></i></div>
+    <div class="app-name">HBO Max</div>
+</div>
+<div class="app-card" data-name="crunchyroll" onclick="window.open('https://crunchyroll.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-dragon"></i></div>
+    <div class="app-name">Crunchyroll</div>
+</div>
+<div class="app-card" data-name="peacock" onclick="window.open('https://peacocktv.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-feather"></i></div>
+    <div class="app-name">Peacock</div>
+</div>
+<div class="app-card" data-name="paramount+" onclick="window.open('https://paramountplus.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-film"></i></div>
+    <div class="app-name">Paramount+</div>
+</div>
+<div class="app-card" data-name="pluto tv" onclick="window.open('https://pluto.tv', '_blank')">
+    <div class="app-icon"><i class="fas fa-satellite-dish"></i></div>
+    <div class="app-name">Pluto TV</div>
+</div>
+<div class="app-card" data-name="tubi" onclick="window.open('https://tubitv.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-tv"></i></div>
+    <div class="app-name">Tubi</div>
+</div>
+<div class="app-card" data-name="mubi" onclick="window.open('https://mubi.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-film"></i></div>
+    <div class="app-name">MUBI</div>
+</div>
+<div class="app-card" data-name="dailymotion" onclick="window.open('https://dailymotion.com', '_blank')">
+    <div class="app-icon"><i class="fab fa-dailymotion"></i></div>
+    <div class="app-name">Dailymotion</div>
+</div>
+<div class="app-card" data-name="fubo tv" onclick="window.open('https://fubo.tv', '_blank')">
+    <div class="app-icon"><i class="fas fa-tv"></i></div>
+    <div class="app-name">FuboTV</div>
+</div>
+            
+            <!-- Productivity -->
+            <h2 class="category" style="grid-column: 1 / -1;">Productivity</h2>
+            
+            <div class="app-card" data-name="google drive" onclick="window.open('https://drive.google.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-google-drive"></i></div>
+                <div class="app-name">Google Drive</div>
+            </div>
+            
+            <div class="app-card" data-name="dropbox" onclick="window.open('https://dropbox.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-dropbox"></i></div>
+                <div class="app-name">Dropbox</div>
+            </div>
+            
+            <div class="app-card" data-name="microsoft office" onclick="window.open('https://office.com', '_blank')">
+                <div class="app-icon"><i class="fas fa-file-word"></i></div>
+                <div class="app-name">Microsoft 365</div>
+            </div>
+            
+            <div class="app-card" data-name="google docs" onclick="window.open('https://docs.google.com', '_blank')">
+                <div class="app-icon"><i class="fas fa-file-alt"></i></div>
+                <div class="app-name">Google Docs</div>
+            </div>
+            
+            <div class="app-card" data-name="trello" onclick="window.open('https://trello.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-trello"></i></div>
+                <div class="app-name">Trello</div>
+            </div>
+            
+            <div class="app-card" data-name="slack" onclick="window.open('https://slack.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-slack"></i></div>
+                <div class="app-name">Slack</div>
+            </div>
+            
+            <div class="app-card" data-name="notion" onclick="window.open('https://notion.so', '_blank')">
+                <div class="app-icon"><i class="fas fa-sticky-note"></i></div>
+                <div class="app-name">Notion</div>
+            </div>
+            
+            <div class="app-card" data-name="evernote" onclick="window.open('https://evernote.com', '_blank')">
+                <div class="app-icon"><i class="fas fa-book"></i></div>
+                <div class="app-name">Evernote</div>
+            </div>
+            <div class="app-card" data-name="zoom" onclick="window.open('https://zoom.us', '_blank')">
+    <div class="app-icon"><i class="fas fa-video"></i></div>
+    <div class="app-name">Zoom</div>
+</div>
+<div class="app-card" data-name="asana" onclick="window.open('https://asana.com', '_blank')">
+    <div class="app-icon"><i class="fab fa-asana"></i></div>
+    <div class="app-name">Asana</div>
+</div>
+<div class="app-card" data-name="canva" onclick="window.open('https://canva.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-palette"></i></div>
+    <div class="app-name">Canva</div>
+</div>
+<div class="app-card" data-name="figma" onclick="window.open('https://figma.com', '_blank')">
+    <div class="app-icon"><i class="fab fa-figma"></i></div>
+    <div class="app-name">Figma</div>
+</div>
+<div class="app-card" data-name="monday.com" onclick="window.open('https://monday.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-calendar-week"></i></div>
+    <div class="app-name">Monday.com</div>
+</div>
+<div class="app-card" data-name="clickup" onclick="window.open('https://clickup.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-tasks"></i></div>
+    <div class="app-name">ClickUp</div>
+</div>
+<div class="app-card" data-name="zoho" onclick="window.open('https://zoho.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-building"></i></div>
+    <div class="app-name">Zoho</div>
+</div>
+<div class="app-card" data-name="basecamp" onclick="window.open('https://basecamp.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-campground"></i></div>
+    <div class="app-name">Basecamp</div>
+</div>
+<div class="app-card" data-name="jira" onclick="window.open('https://atlassian.com/software/jira', '_blank')">
+    <div class="app-icon"><i class="fab fa-jira"></i></div>
+    <div class="app-name">Jira</div>
+</div>
+<div class="app-card" data-name="todoist" onclick="window.open('https://todoist.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-tasks"></i></div>
+    <div class="app-name">Todoist</div>
+</div>
+<div class="app-card" data-name="microsoft to do" onclick="window.open('https://todo.microsoft.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-check-circle"></i></div>
+    <div class="app-name">Microsoft To Do</div>
+</div>
+<div class="app-card" data-name="any.do" onclick="window.open('https://www.any.do', '_blank')">
+    <div class="app-icon"><i class="fas fa-calendar-check"></i></div>
+    <div class="app-name">Any.do</div>
+</div>
+<div class="app-card" data-name="habitica" onclick="window.open('https://habitica.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-dragon"></i></div>
+    <div class="app-name">Habitica</div>
+</div>
+<div class="app-card" data-name="forest" onclick="window.open('https://www.forestapp.cc', '_blank')">
+    <div class="app-icon"><i class="fas fa-tree"></i></div>
+    <div class="app-name">Forest</div>
+</div>
+<div class="app-card" data-name="pocket" onclick="window.open('https://getpocket.com', '_blank')">
+    <div class="app-icon"><i class="fab fa-get-pocket"></i></div>
+    <div class="app-name">Pocket</div>
+</div>
+<div class="app-card" data-name="lastpass" onclick="window.open('https://www.lastpass.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-key"></i></div>
+    <div class="app-name">LastPass</div>
+</div>
+<div class="app-card" data-name="1password" onclick="window.open('https://1password.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-lock"></i></div>
+    <div class="app-name">1Password</div>
+</div>
+<div class="app-card" data-name="grammarly" onclick="window.open('https://www.grammarly.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-spell-check"></i></div>
+    <div class="app-name">Grammarly</div>
+</div>
+<div class="app-card" data-name="google keep" onclick="window.open('https://keep.google.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-sticky-note"></i></div>
+    <div class="app-name">Google Keep</div>
+</div>
+<div class="app-card" data-name="imdb" onclick="window.open('https://www.imdb.com', '_blank')">
+    <div class="app-icon"><i class="fab fa-imdb"></i></div>
+    <div class="app-name">IMDb</div>
+</div>
+<div class="app-card" data-name="rottentomatoes" onclick="window.open('https://www.rottentomatoes.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-tomato"></i></div>
+    <div class="app-name">Rotten Tomatoes</div>
+</div>
+<div class="app-card" data-name="goodreads" onclick="window.open('https://www.goodreads.com', '_blank')">
+    <div class="app-icon"><i class="fab fa-goodreads"></i></div>
+    <div class="app-name">Goodreads</div>
+</div>
+<div class="app-card" data-name="letterboxd" onclick="window.open('https://letterboxd.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-film"></i></div>
+    <div class="app-name">Letterboxd</div>
+</div>
+<div class="app-card" data-name="spotify podcasts" onclick="window.open('https://open.spotify.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-podcast"></i></div>
+    <div class="app-name">Spotify Podcasts</div>
+</div>
+<div class="app-card" data-name="apple podcasts" onclick="window.open('https://podcasts.apple.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-podcast"></i></div>
+    <div class="app-name">Apple Podcasts</div>
+</div>
+<div class="app-card" data-name="audible" onclick="window.open('https://www.audible.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-book-open"></i></div>
+    <div class="app-name">Audible</div>
+</div>
+<div class="app-card" data-name="webtoon" onclick="window.open('https://www.webtoons.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-book"></i></div>
+    <div class="app-name">Webtoon</div>
+</div>
+<div class="app-card" data-name="crunchyroll manga" onclick="window.open('https://www.crunchyroll.com/manga', '_blank')">
+    <div class="app-icon"><i class="fas fa-book"></i></div>
+    <div class="app-name">Crunchyroll Manga</div>
+</div>
+<div class="app-card" data-name="webnovel" onclick="window.open('https://www.webnovel.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-book"></i></div>
+    <div class="app-name">Webnovel</div>
+</div>
+    
+             <!-- Music -->
+            <h2 class="category" style="grid-column: 1 / -1;">Music</h2>
+            
+            <div class="app-card" data-name="spotify" onclick="window.open('https://spotify.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-spotify"></i></div>
+                <div class="app-name">Spotify</div>
+            </div>
+            
+            <div class="app-card" data-name="apple music" onclick="window.open('https://music.apple.com', '_blank')">
+                <div class="app-icon"><i class="fas fa-music"></i></div>
+                <div class="app-name">Apple Music</div>
+            </div>
+            
+            <div class="app-card" data-name="youtube music" onclick="window.open('https://music.youtube.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-youtube"></i></div>
+                <div class="app-name">YouTube Music</div>
+            </div>
+            
+            <div class="app-card" data-name="soundcloud" onclick="window.open('https://soundcloud.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-soundcloud"></i></div>
+                <div class="app-name">SoundCloud</div>
+            </div>
+            
+            <div class="app-card" data-name="pandora" onclick="window.open('https://pandora.com', '_blank')">
+                <div class="app-icon"><i class="fas fa-headphones"></i></div>
+                <div class="app-name">Pandora</div>
+            </div>
+            <div class="app-card" data-name="deezer" onclick="window.open('https://deezer.com', '_blank')">
+    <div class="app-icon"><i class="fab fa-deezer"></i></div>
+    <div class="app-name">Deezer</div>
+</div>
+<div class="app-card" data-name="tidal" onclick="window.open('https://tidal.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-music"></i></div>
+    <div class="app-name">Tidal</div>
+</div>
+<div class="app-card" data-name="bandcamp" onclick="window.open('https://bandcamp.com', '_blank')">
+    <div class="app-icon"><i class="fab fa-bandcamp"></i></div>
+    <div class="app-name">Bandcamp</div>
+</div>
+<div class="app-card" data-name="shazam" onclick="window.open('https://shazam.com', '_blank')">
+    <div class="app-icon"><i class="fab fa-shazam"></i></div>
+    <div class="app-name">Shazam</div>
+</div>
+<div class="app-card" data-name="iheartradio" onclick="window.open('https://iheart.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-heart"></i></div>
+    <div class="app-name">iHeartRadio</div>
+</div>
+            
+            <!-- Shopping -->
+            <h2 class="category" style="grid-column: 1 / -1;">Shopping</h2>
+            
+            <div class="app-card" data-name="amazon" onclick="window.open('https://amazon.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-amazon"></i></div>
+                <div class="app-name">Amazon</div>
+            </div>
+            
+            <div class="app-card" data-name="ebay" onclick="window.open('https://ebay.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-ebay"></i></div>
+                <div class="app-name">eBay</div>
+            </div>
+            
+            <div class="app-card" data-name="etsy" onclick="window.open('https://etsy.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-etsy"></i></div>
+                <div class="app-name">Etsy</div>
+            </div>
+            
+            <div class="app-card" data-name="aliexpress" onclick="window.open('https://aliexpress.com', '_blank')">
+                <div class="app-icon"><i class="fas fa-shopping-bag"></i></div>
+                <div class="app-name">AliExpress</div>
+            </div>
+            
+            <div class="app-card" data-name="walmart" onclick="window.open('https://walmart.com', '_blank')">
+                <div class="app-icon"><i class="fas fa-shopping-cart"></i></div>
+                <div class="app-name">Walmart</div>
+            </div>
+            
+            <div class="app-card" data-name="target" onclick="window.open('https://target.com', '_blank')">
+                <div class="app-icon"><i class="fas fa-bullseye"></i></div>
+                <div class="app-name">Target</div>
+            </div>
+            <div class="app-card" data-name="best buy" onclick="window.open('https://bestbuy.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-laptop"></i></div>
+    <div class="app-name">Best Buy</div>
+</div>
+<div class="app-card" data-name="newegg" onclick="window.open('https://newegg.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-microchip"></i></div>
+    <div class="app-name">Newegg</div>
+</div>
+<div class="app-card" data-name="zara" onclick="window.open('https://zara.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-tshirt"></i></div>
+    <div class="app-name">Zara</div>
+</div>
+<div class="app-card" data-name="shein" onclick="window.open('https://shein.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-shopping-bag"></i></div>
+    <div class="app-name">SHEIN</div>
+</div>
+<div class="app-card" data-name="asos" onclick="window.open('https://asos.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-vest"></i></div>
+    <div class="app-name">ASOS</div>
+</div>
+            
+            <!-- News -->
+            <h2 class="category" style="grid-column: 1 / -1;">News</h2>
+            
+            <div class="app-card" data-name="cnn" onclick="window.open('https://cnn.com', '_blank')">
+                <div class="app-icon"><i class="fas fa-newspaper"></i></div>
+                <div class="app-name">CNN</div>
+            </div>
+            
+            <div class="app-card" data-name="bbc" onclick="window.open('https://bbc.com', '_blank')">
+                <div class="app-icon"><i class="fas fa-globe-europe"></i></div>
+                <div class="app-name">BBC</div>
+            </div>
+            
+            <div class="app-card" data-name="nytimes" onclick="window.open('https://nytimes.com', '_blank')">
+                <div class="app-icon"><i class="fas fa-newspaper"></i></div>
+                <div class="app-name">NY Times</div>
+            </div>
+            
+            <div class="app-card" data-name="the guardian" onclick="window.open('https://theguardian.com', '_blank')">
+                <div class="app-icon"><i class="fas fa-shield-alt"></i></div>
+                <div class="app-name">The Guardian</div>
+            </div>
+            <div class="app-card" data-name="reuters" onclick="window.open('https://reuters.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-newspaper"></i></div>
+    <div class="app-name">Reuters</div>
+</div>
+<div class="app-card" data-name="bloomberg" onclick="window.open('https://bloomberg.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-chart-line"></i></div>
+    <div class="app-name">Bloomberg</div>
+</div>
+<div class="app-card" data-name="the verge" onclick="window.open('https://theverge.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-laptop-code"></i></div>
+    <div class="app-name">The Verge</div>
+</div>
+<div class="app-card" data-name="techcrunch" onclick="window.open('https://techcrunch.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-robot"></i></div>
+    <div class="app-name">TechCrunch</div>
+</div>
+<div class="app-card" data-name="wired" onclick="window.open('https://wired.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-keyboard"></i></div>
+    <div class="app-name">WIRED</div>
+</div>
+<div class="app-card" data-name="hespress" onclick="window.open('https://www.hespress.com/', '_blank')">
+    <div class="app-icon"><i class="fas fa-newspaper"></i></div>
+    <div class="app-name">Hespress</div>
+</div>
+<div class="app-card" data-name="le360" onclick="window.open('https://www.le360.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-globe"></i></div>
+    <div class="app-name">Le360</div>
+</div>
+<div class="app-card" data-name="medi1tv" onclick="window.open('https://www.medi1tv.com/', '_blank')">
+    <div class="app-icon"><i class="fas fa-tv"></i></div>
+    <div class="app-name">Medi1TV</div>
+</div>
+<div class="app-card" data-name="2m" onclick="window.open('https://2m.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-film"></i></div>
+    <div class="app-name">2M</div>
+</div>
+<div class="app-card" data-name="telquel" onclick="window.open('https://telquel.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-pen-fancy"></i></div>
+    <div class="app-name">TelQuel</div>
+</div>
+            <!--Government & Services-->
+<h2 class="category" style="grid-column: 1 / -1;">Government & Services</h2>
+<div class="app-card" data-name="barid" onclick="window.open('https://www.poste.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-envelope"></i></div>
+    <div class="app-name">Barid Post</div>
+</div>
+<div class="app-card" data-name="daribati" onclick="window.open('https://www.daribati.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+    <div class="app-name">Daribati</div>
+</div>
+<div class="app-card" data-name="sgg gov" onclick="window.open('https://www.sgg.gov.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-landmark"></i></div>
+    <div class="app-name">SGG Morocco</div>
+</div>
+<div class="app-card" data-name="pcmorocco" onclick="window.open('https://www.pcmorocco.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-laptop"></i></div>
+    <div class="app-name">PC Morocco</div>
+</div>
+<div class="app-card" data-name="cnss" onclick="window.open('https://www.cnss.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-shield-alt"></i></div>
+    <div class="app-name">CNSS</div>
+</div>
+<div class="app-card" data-name="cnss agencies" onclick="window.open('https://www.cnss.ma/fr/content/accueil/', '_blank')">
+    <div class="app-icon"><i class="fas fa-map-marker-alt"></i></div>
+    <div class="app-name">CNSS Agencies</div>
+</div>
+<div class="app-card" data-name="cimr" onclick="window.open('https://www.cimr.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-user-tie"></i></div>
+    <div class="app-name">CIMR</div>
+</div>
+<div class="app-card" data-name="amo" onclick="window.open('https://www.finances.gov.ma/fr/Pages/detail-actualite.aspx?fiche=4487/', '_blank')">
+    <div class="app-icon"><i class="fas fa-hospital-user"></i></div>
+    <div class="app-name">AMO</div>
+</div>
+            <!-- Travel -->
+            <h2 class="category" style="grid-column: 1 / -1;">Travel</h2>
+            
+            <div class="app-card" data-name="google maps" onclick="window.open('https://maps.google.com', '_blank')">
+                <div class="app-icon"><i class="fas fa-map-marked-alt"></i></div>
+                <div class="app-name">Google Maps</div>
+            </div>
+            
+            <div class="app-card" data-name="uber" onclick="window.open('https://uber.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-uber"></i></div>
+                <div class="app-name">Uber</div>
+            </div>
+            
+            <div class="app-card" data-name="lyft" onclick="window.open('https://lyft.com', '_blank')">
+                <div class="app-icon"><i class="fas fa-car"></i></div>
+                <div class="app-name">Lyft</div>
+            </div>
+            
+            <div class="app-card" data-name="airbnb" onclick="window.open('https://airbnb.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-airbnb"></i></div>
+                <div class="app-name">Airbnb</div>
+            </div>
+            
+            <div class="app-card" data-name="booking" onclick="window.open('https://booking.com', '_blank')">
+                <div class="app-icon"><i class="fas fa-hotel"></i></div>
+                <div class="app-name">Booking.com</div>
+            </div>
+            
+            <div class="app-card" data-name="expedia" onclick="window.open('https://expedia.com', '_blank')">
+                <div class="app-icon"><i class="fas fa-plane"></i></div>
+                <div class="app-name">Expedia</div>
+            </div>
+            <div class="app-card" data-name="skyscanner" onclick="window.open('https://skyscanner.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-plane-departure"></i></div>
+    <div class="app-name">Skyscanner</div>
+</div>
+<div class="app-card" data-name="kayak" onclick="window.open('https://kayak.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-search-dollar"></i></div>
+    <div class="app-name">Kayak</div>
+</div>
+<div class="app-card" data-name="tripadvisor" onclick="window.open('https://tripadvisor.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-map-marked-alt"></i></div>
+    <div class="app-name">TripAdvisor</div>
+</div>
+<div class="app-card" data-name="booking.com" onclick="window.open('https://booking.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-hotel"></i></div>
+    <div class="app-name">Booking.com</div>
+</div>
+<div class="app-card" data-name="agoda" onclick="window.open('https://agoda.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-bed"></i></div>
+    <div class="app-name">Agoda</div>
+</div>
+    <div class="app-card" data-name="careem" onclick="window.open('https://www.careem.com/ma-en/', '_blank')">
+    <div class="app-icon"><i class="fas fa-car"></i></div>
+    <div class="app-name">Careem MA</div>
+</div>
+<div class="app-card" data-name="inwi taxi" onclick="window.open('https://www.inwi.ma/inwi-taxi/', '_blank')">
+    <div class="app-icon"><i class="fas fa-taxi"></i></div>
+    <div class="app-name">Inwi Taxi</div>
+</div>
+<div class="app-card" data-name="oncf" onclick="window.open('https://www.oncf-voyages.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-train"></i></div>
+    <div class="app-name">ONCF</div>
+</div>
+<div class="app-card" data-name="royal air maroc" onclick="window.open('https://www.royalairmaroc.com/', '_blank')">
+    <div class="app-icon"><i class="fas fa-plane"></i></div>
+    <div class="app-name">Royal Air Maroc</div>
+</div>
+<div class="app-card" data-name="ctm" onclick="window.open('https://www.ctm.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-bus"></i></div>
+    <div class="app-name">CTM Bus</div>
+</div>
+<div class="app-card" data-name="bank al maghrib" onclick="window.open('https://www.bkam.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-landmark"></i></div>
+    <div class="app-name">Bank Al-Maghrib</div>
+</div>
+<div class="app-card" data-name="dar ad daman" onclick="window.open('https://www.daraddaman.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-home"></i></div>
+    <div class="app-name">Dar Ad-Daman</div>
+</div>
+<div class="app-card" data-name="onee" onclick="window.open('https://www.one.org.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-bolt"></i></div>
+    <div class="app-name">ONEE</div>
+</div>
+<div class="app-card" data-name="radeej" onclick="window.open('https://www.radeej.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-tint"></i></div>
+    <div class="app-name">RADEEJ</div>
+</div>
+<div class="app-card" data-name="cri casablanca" onclick="window.open('https://www.cricasablanca.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-building"></i></div>
+    <div class="app-name">CRI Casablanca</div>
+</div>
+<div class="app-card" data-name="wilaya casablanca" onclick="window.open('http://www.casablanca.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-university"></i></div>
+    <div class="app-name">Wilaya Casablanca</div>
+</div>
+            <!-- Internet -->
+<h2 class="category" style="grid-column: 1 / -1;">Internet</h2>
+<div class="app-card" data-name="iam" onclick="window.open('https://www.iam.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-wifi"></i></div>
+    <div class="app-name">IAM</div>
+</div>
+<div class="app-card" data-name="orange morocco" onclick="window.open('https://www.orange.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-sim-card"></i></div>
+    <div class="app-name">Orange MA</div>
+</div>
+<div class="app-card" data-name="inwi" onclick="window.open('https://www.inwi.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-mobile"></i></div>
+    <div class="app-name">Inwi</div>
+</div>
+<div class="app-card" data-name="maroc telecom" onclick="window.open('https://www.maroc-telecom.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-phone-alt"></i></div>
+    <div class="app-name">Maroc Telecom</div>
+</div>
+<div class="app-card" data-name="wiqaytna" onclick="window.open('https://www.wiqaytna.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-shield-virus"></i></div>
+    <div class="app-name">Wiqaytna</div>
+</div>
+            <!-- Education -->
+<h2 class="category" style="grid-column: 1 / -1;">Education</h2>
+<div class="app-card" data-name="coursera" onclick="window.open('https://coursera.org', '_blank')">
+    <div class="app-icon"><i class="fas fa-graduation-cap"></i></div>
+    <div class="app-name">Coursera</div>
+</div>
+<div class="app-card" data-name="udemy" onclick="window.open('https://udemy.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-book-open"></i></div>
+    <div class="app-name">Udemy</div>
+</div>
+<div class="app-card" data-name="khan academy" onclick="window.open('https://khanacademy.org', '_blank')">
+    <div class="app-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+    <div class="app-name">Khan Academy</div>
+</div>
+<div class="app-card" data-name="duolingo" onclick="window.open('https://duolingo.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-language"></i></div>
+    <div class="app-name">Duolingo</div>
+</div>
+<div class="app-card" data-name="edx" onclick="window.open('https://www.edx.org', '_blank')">
+    <div class="app-icon"><i class="fas fa-graduation-cap"></i></div>
+    <div class="app-name">edX</div>
+</div>
+<div class="app-card" data-name="skillshare" onclick="window.open('https://www.skillshare.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-paint-brush"></i></div>
+    <div class="app-name">Skillshare</div>
+</div>
+<div class="app-card" data-name="masterclass" onclick="window.open('https://www.masterclass.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+    <div class="app-name">MasterClass</div>
+</div>
+<div class="app-card" data-name="brilliant" onclick="window.open('https://brilliant.org', '_blank')">
+    <div class="app-icon"><i class="fas fa-brain"></i></div>
+    <div class="app-name">Brilliant</div>
+</div>
+<div class="app-card" data-name="codecademy" onclick="window.open('https://www.codecademy.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-code"></i></div>
+    <div class="app-name">Codecademy</div>
+</div>
+<div class="app-card" data-name="freecodecamp" onclick="window.open('https://www.freecodecamp.org', '_blank')">
+    <div class="app-icon"><i class="fas fa-laptop-code"></i></div>
+    <div class="app-name">freeCodeCamp</div>
+</div>
+<div class="app-card" data-name="sololearn" onclick="window.open('https://www.sololearn.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-mobile-alt"></i></div>
+    <div class="app-name">SoloLearn</div>
+</div>
+<div class="app-card" data-name="khan academy kids" onclick="window.open('https://learn.khanacademy.org', '_blank')">
+    <div class="app-icon"><i class="fas fa-child"></i></div>
+    <div class="app-name">Khan Kids</div>
+</div>
+<div class="app-card" data-name="rosetta stone" onclick="window.open('https://www.rosettastone.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-language"></i></div>
+    <div class="app-name">Rosetta Stone</div>
+</div>
+<div class="app-card" data-name="memrise" onclick="window.open('https://www.memrise.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-brain"></i></div>
+    <div class="app-name">Memrise</div>
+</div>
+<div class="app-card" data-name="quizlet" onclick="window.open('https://quizlet.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-question-circle"></i></div>
+    <div class="app-name">Quizlet</div>
+</div>
+<div class="app-card" data-name="anki" onclick="window.open('https://apps.ankiweb.net', '_blank')">
+    <div class="app-icon"><i class="fas fa-flashcard"></i></div>
+    <div class="app-name">Anki</div>
+</div>
+<div class="app-card" data-name="coursera" onclick="window.open('https://www.coursera.org', '_blank')">
+    <div class="app-icon"><i class="fas fa-book-open"></i></div>
+    <div class="app-name">Coursera</div>
+</div>
+<div class="app-card" data-name="udacity" onclick="window.open('https://www.udacity.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-laptop"></i></div>
+    <div class="app-name">Udacity</div>
+</div>
+<div class="app-card" data-name="futurelearn" onclick="window.open('https://www.futurelearn.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-graduation-cap"></i></div>
+    <div class="app-name">FutureLearn</div>
+</div>
+            <!-- Food & Delivery -->
+<h2 class="category" style="grid-column: 1 / -1;">Food & Delivery</h2>
+<div class="app-card" data-name="ubereats" onclick="window.open('https://ubereats.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-utensils"></i></div>
+    <div class="app-name">Uber Eats</div>
+</div>
+<div class="app-card" data-name="doordash" onclick="window.open('https://doordash.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-carrot"></i></div>
+    <div class="app-name">DoorDash</div>
+</div>
+<div class="app-card" data-name="grubhub" onclick="window.open('https://grubhub.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-hamburger"></i></div>
+    <div class="app-name">Grubhub</div>
+</div>
+<div class="app-card" data-name="deliveroo" onclick="window.open('https://deliveroo.co.uk', '_blank')">
+    <div class="app-icon"><i class="fas fa-motorcycle"></i></div>
+    <div class="app-name">Deliveroo</div>
+</div>
+<div class="app-card" data-name="glovo" onclick="window.open('https://glovoapp.com/ma/en/', '_blank')">
+    <div class="app-icon"><i class="fas fa-shopping-bag"></i></div>
+    <div class="app-name">Glovo MA</div>
+</div>
+<div class="app-card" data-name="mcdonalds morocco" onclick="window.open('https://www.mcdonalds.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-hamburger"></i></div>
+    <div class="app-name">McDonald's MA</div>
+</div>
+<div class="app-card" data-name="jumia food" onclick="window.open('https://food.jumia.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-utensils"></i></div>
+    <div class="app-name">Jumia Food</div>
+</div>
+<div class="app-card" data-name="kfc morocco" onclick="window.open('https://kfc.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-drumstick-bite"></i></div>
+    <div class="app-name">KFC Morocco</div>
+</div>
+<div class="app-card" data-name="pizzeria mia" onclick="window.open('https://pizzeriamia.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-pizza-slice"></i></div>
+    <div class="app-name">Pizzeria Mia</div>
+</div>
+<div class="app-card" data-name="mr tasty" onclick="window.open('https://mrtasty.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-hamburger"></i></div>
+    <div class="app-name">Mr. Tasty</div>
+</div>
+<div class="app-card" data-name="mandiato" onclick="window.open('https://mandiato.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-utensils"></i></div>
+    <div class="app-name">Mandiato</div>
+</div>
+<div class="app-card" data-name="eat ma" onclick="window.open('https://eat.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-motorcycle"></i></div>
+    <div class="app-name">Eat.ma</div>
+</div>
+<div class="app-card" data-name="deliveroo ma" onclick="window.open('https://deliveroo.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-shopping-bag"></i></div>
+    <div class="app-name">Deliveroo MA</div>
+</div>
+<div class="app-card" data-name="pizza hut ma" onclick="window.open('https://www.pizzahut.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-pizza-slice"></i></div>
+    <div class="app-name">Pizza Hut MA</div>
+</div>
+<div class="app-card" data-name="burger king ma" onclick="window.open('https://burgerking.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-burger"></i></div>
+    <div class="app-name">Burger King MA</div>
+</div>
+<div class="app-card" data-name="tacos king" onclick="window.open('https://www.tacosking.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-cheese"></i></div>
+    <div class="app-name">Tacos King</div>
+</div>
+<div class="app-card" data-name="maishafood" onclick="window.open('https://maishafood.com/', '_blank')">
+    <div class="app-icon"><i class="fas fa-leaf"></i></div>
+    <div class="app-name">MaisHA Food</div>
+</div>
+<div class="app-card" data-name="snack inwi" onclick="window.open('https://snackinwi.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-mobile-alt"></i></div>
+    <div class="app-name">Snack INWI</div>
+</div>
+<div class="app-card" data-name="la sqala" onclick="window.open('https://lasqala.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-archway"></i></div>
+    <div class="app-name">La Sqala</div>
+</div>
+<div class="app-card" data-name="le petit beur" onclick="window.open('https://www.lepetitbeur.com/', '_blank')">
+    <div class="app-icon"><i class="fas fa-birthday-cake"></i></div>
+    <div class="app-name">Le Petit Beur</div>
+</div>
+<div class="app-card" data-name="churros ma" onclick="window.open('https://www.churrosmorocco.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-ice-cream"></i></div>
+    <div class="app-name">Churros Morocco</div>
+</div>
+
+            <!-- Gaming -->
+             <h2 class="category" style="grid-column: 1 / -1;">Gaming</h2>
+<div class="app-card" data-name="steam" onclick="window.open('https://store.steampowered.com', '_blank')">
+    <div class="app-icon"><i class="fab fa-steam"></i></div>
+    <div class="app-name">Steam</div>
+</div>
+<div class="app-card" data-name="kick" onclick="window.open('https://kick.com', '_blank')">
+    <div class="app-icon"><i class="fab fa-gamepad"></i></div>
+    <div class="app-name">kick</div>
+</div>
+<div class="app-card" data-name="epic games" onclick="window.open('https://epicgames.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-gamepad"></i></div>
+    <div class="app-name">Epic Games</div>
+</div>
+<div class="app-card" data-name="xbox cloud" onclick="window.open('https://xbox.com/play', '_blank')">
+    <div class="app-icon"><i class="fab fa-xbox"></i></div>
+    <div class="app-name">Xbox Cloud</div>
+</div>
+<div class="app-card" data-name="geforce now" onclick="window.open('https://nvidia.com/geforce-now', '_blank')">
+    <div class="app-icon"><i class="fas fa-cloud"></i></div>
+    <div class="app-name">GeForce Now</div>
+</div>
+<div class="app-card" data-name="roblox" onclick="window.open('https://www.roblox.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-gamepad"></i></div>
+    <div class="app-name">Roblox</div>
+</div>
+<div class="app-card" data-name="wifi4games" onclick="window.open('https://www.wifi4games.com', '_blank')">
+    <div class="app-icon"><i class="fa-figma"></i></div>
+    <div class="app-name">wifi4games</div>
+</div>
+<div class="app-card" data-name="battlenet" onclick="window.open('https://battle.net', '_blank')">
+    <div class="app-icon"><i class="fab fa-battle-net"></i></div>
+    <div class="app-name">Battle.net</div>
+</div>
+<div class="app-card" data-name="minecraft" onclick="window.open('https://www.minecraft.net', '_blank')">
+    <div class="app-icon"><i class="fas fa-cube"></i></div>
+    <div class="app-name">Minecraft</div>
+</div>
+<div class="app-card" data-name="rockstar games" onclick="window.open('https://www.rockstargames.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-gamepad"></i></div>
+    <div class="app-name">Rockstar Games</div>
+</div>
+<div class="app-card" data-name="ubisoft" onclick="window.open('https://www.ubisoft.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-gamepad"></i></div>
+    <div class="app-name">Ubisoft</div>
+</div>
+<div class="app-card" data-name="ea sports" onclick="window.open('https://www.ea.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-football-ball"></i></div>
+    <div class="app-name">EA Sports</div>
+</div>
+<div class="app-card" data-name="playstation network" onclick="window.open('https://www.playstation.com', '_blank')">
+    <div class="app-icon"><i class="fab fa-playstation"></i></div>
+    <div class="app-name">PlayStation</div>
+</div>
+<div class="app-card" data-name="xbox live" onclick="window.open('https://www.xbox.com', '_blank')">
+    <div class="app-icon"><i class="fab fa-xbox"></i></div>
+    <div class="app-name">Xbox Live</div>
+</div>
+<div class="app-card" data-name="nintendo switch" onclick="window.open('https://www.nintendo.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-gamepad"></i></div>
+    <div class="app-name">Nintendo</div>
+</div>
+<div class="app-card" data-name="twitch" onclick="window.open('https://www.twitch.tv', '_blank')">
+    <div class="app-icon"><i class="fab fa-twitch"></i></div>
+    <div class="app-name">Twitch</div>
+</div>
+<div class="app-card" data-name="discord" onclick="window.open('https://discord.com', '_blank')">
+    <div class="app-icon"><i class="fab fa-discord"></i></div>
+    <div class="app-name">Discord</div>
+</div>
+<div class="app-card" data-name="gog" onclick="window.open('https://www.gog.com', '_blank')">
+    <div class="app-icon"><i class="fas fa-gamepad"></i></div>
+    <div class="app-name">GOG</div>
+</div>
+<div class="app-card" data-name="itch.io" onclick="window.open('https://itch.io', '_blank')">
+    <div class="app-icon"><i class="fas fa-gamepad"></i></div>
+    <div class="app-name">itch.io</div>
+</div>
+
+            <!-- Finance -->
+            <h2 class="category" style="grid-column: 1 / -1;">Finance</h2>
+            
+            <div class="app-card" data-name="paypal" onclick="window.open('https://paypal.com', '_blank')">
+                <div class="app-icon"><i class="fab fa-paypal"></i></div>
+                <div class="app-name">PayPal</div>
+            </div>
+            
+            <div class="app-card" data-name="venmo" onclick="window.open('https://venmo.com', '_blank')">
+                <div class="app-icon"><i class="fas fa-money-bill-wave"></i></div>
+                <div class="app-name">Venmo</div>
+            </div>
+            
+            <div class="app-card" data-name="robinhood" onclick="window.open('https://robinhood.com', '_blank')">
+                <div class="app-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="app-name">Robinhood</div>
+            </div>
+            <div class="app-card" data-name="cash app" onclick="window.open('https://cash.app', '_blank')">
+                 <div class="app-icon"><i class="fas fa-money-bill-wave"></i></div>
+                 <div class="app-name">Cash App</div>
+            </div>
+            <div class="app-card" data-name="chime" onclick="window.open('https://chime.com', '_blank')">
+                 <div class="app-icon"><i class="fas fa-mobile-alt"></i></div>
+                 <div class="app-name">Chime</div>
+            </div>
+            <div class="app-card" data-name="binance" onclick="window.open('https://binance.com', '_blank')">
+                 <div class="app-icon"><i class="fab fa-bitcoin"></i></div>
+                 <div class="app-name">Binance</div>
+            </div>
+            <div class="app-card" data-name="kraken" onclick="window.open('https://kraken.com', '_blank')">
+                 <div class="app-icon"><i class="fas fa-anchor"></i></div>
+                 <div class="app-name">Kraken</div>
+            </div>
+            <div class="app-card" data-name="jumia ma" onclick="window.open('https://www.jumia.ma/', '_blank')">
+                 <div class="app-icon"><i class="fas fa-shopping-cart"></i></div>
+                 <div class="app-name">Jumia.ma</div>
+            </div>
+            <div class="app-card" data-name="avito ma" onclick="window.open('https://www.avito.ma/', '_blank')">
+                 <div class="app-icon"><i class="fas fa-tag"></i></div>
+                 <div class="app-name">Avito.ma</div>
+            </div>
+            <div class="app-card" data-name="bazarno" onclick="window.open('https://bazarno.ma/', '_blank')">
+                 <div class="app-icon"><i class="fas fa-store"></i></div>
+                 <div class="app-name">Bazarno</div>
+            </div>
+            <div class="app-card" data-name="marjane" onclick="window.open('https://www.marjane.ma/', '_blank')">
+                 <div class="app-icon"><i class="fas fa-martini-glass"></i></div>
+                 <div class="app-name">Marjane</div>
+            </div>
+            <div class="app-card" data-name="electroplanet" onclick="window.open('https://www.electroplanet.ma/', '_blank')">
+                 <div class="app-icon"><i class="fas fa-plug"></i></div>
+                 <div class="app-name">Electroplanet</div>
+            </div>
+            <div class="app-card" data-name="attijariwafa bank" onclick="window.open('https://www.attijariwafabank.com/', '_blank')">
+    <div class="app-icon"><i class="fas fa-university"></i></div>
+    <div class="app-name">Attijariwafa Bank</div>
+</div>
+<div class="app-card" data-name="cih bank" onclick="window.open('https://www.cihbank.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-money-bill-wave"></i></div>
+    <div class="app-name">CIH Bank</div>
+</div>
+<div class="app-card" data-name="bmce bank" onclick="window.open('https://www.bmcebank.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-credit-card"></i></div>
+    <div class="app-name">BMCE Bank</div>
+</div>
+<div class="app-card" data-name="barid cash" onclick="window.open('https://www.baridcash.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-wallet"></i></div>
+    <div class="app-name">Barid Cash</div>
+</div>
+<div class="app-card" data-name="wiplay" onclick="window.open('https://www.wiplay.ma/', '_blank')">
+    <div class="app-icon"><i class="fas fa-mobile-alt"></i></div>
+    <div class="app-name">Wiplay</div>
+</div>
+        </div>
+    <script>
+        // Search functionality
+        document.getElementById('search').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const appCards = document.querySelectorAll('.app-card');
+            
+            appCards.forEach(card => {
+                const appName = card.getAttribute('data-name').toLowerCase();
+                if (appName.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+    <script>
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const icon = darkModeToggle.querySelector('i');
+    
+    // Check for saved preference
+    if (localStorage.getItem('darkMode') === 'enabled') {
+        document.body.classList.add('dark-mode');
+        icon.classList.replace('fa-moon', 'fa-sun');
+        darkModeToggle.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+    }
+
+    // Toggle function
+    darkModeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        
+        if (document.body.classList.contains('dark-mode')) {
+            localStorage.setItem('darkMode', 'enabled');
+            icon.classList.replace('fa-moon', 'fa-sun');
+            darkModeToggle.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+        } else {
+            localStorage.setItem('darkMode', 'disabled');
+            icon.classList.replace('fa-sun', 'fa-moon');
+            darkModeToggle.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+        }
+    });
+</script>
+</body>
+<footer style="
+    background: #4a6bff;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    margin-top: 40px;
+    font-size: 14px;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+">
+    © 2025 App Selection Portal. All Rights Reserved.
+    <div class="contact-bar" style="
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+">
+    <a href="https://www.instagram.com/allis_dahhou/" target="_blank" style="
+        color: #4a6bff;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    ">
+        <i class="fab fa-instagram"></i> @allis_dahhou
+    </a>
+    
+    <a href="tel:+1234567890" style="
+        color: #4a6bff;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    ">
+        <i class="fas fa-phone"></i> +212 615-234003
+    </a>
+</div>
+</footer>
+</html>
